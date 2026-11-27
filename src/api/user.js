@@ -8,6 +8,7 @@ export const uploadRegistrationFile = (file, purpose) => {
   return http.post('/files', body, { csrfRequired: false })
 }
 export const register = (input) => http.post('/registrations', input, { csrfRequired: false })
+// 登录入口由页面模式选择；服务端仍会验证管理员角色，并返回当前会话的 CSRF 令牌。
 export async function login(input, admin = false) {
   const { data } = await http.post(admin ? '/admin/session' : '/session', input, { csrfRequired: false })
   setCsrfToken(data.csrfToken)
@@ -22,6 +23,7 @@ export async function logout() {
   } catch (error) {
     if (error.response?.status !== 401) throw error
   }
+  // 只有退出成功或会话已过期（401）才清空；网络错误/403 保留令牌以便重试。
   setCsrfToken('')
 }
 export const getMe = () => http.get('/me')

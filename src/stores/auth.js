@@ -19,6 +19,7 @@ export const useAuthStore = defineStore('auth', () => {
     sessionStorage.setItem('currentUser', JSON.stringify(data))
     return data
   }
+  // 服务端确认退出后再清理 Pinia 和标签页缓存，避免页面假退出、服务器仍保持登录。
   async function logout() {
     await logoutRequest()
     user.value = null

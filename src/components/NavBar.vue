@@ -26,14 +26,16 @@ import { useAuthStore } from '../stores/auth.js'
 
 const router = useRouter()
 const auth = useAuthStore()
+// 普通用户也可卖闲置商品；菜单提供工作台入口，真正的操作权限仍由后端判断。
 const linksByRole = {
-  USER: [{ label: '个人中心', to: '/me' }, { label: '逛一逛', to: '/' }, { label: '我的订单', to: '/orders' }],
+  USER: [{ label: '个人中心', to: '/me' }, { label: '逛一逛', to: '/' }, { label: '我的订单', to: '/orders' }, { label: '卖家工作台', to: '/seller' }],
   MERCHANT: [{ label: '逛一逛', to: '/' }, { label: '个人中心', to: '/me' }, { label: '卖家工作台', to: '/seller' }],
   ADMIN: [{ label: '管理后台', to: '/admin' }, { label: '个人中心', to: '/me' }],
 }
 const links = computed(() => auth.isLoggedIn ? (linksByRole[auth.role] || []) : [{ label: '逛一逛', to: '/' }])
 const canShop = computed(() => ['USER', 'MERCHANT'].includes(auth.role))
 
+// 取消确认框不是请求失败；只有真实退出错误才提示用户，成功后跳转首页。
 async function onCommand(command) {
   if (command === 'profile') return router.push('/me')
   try {

@@ -12,7 +12,7 @@ const routes = [
   { path: '/cart', name: 'cart', component: () => import('../views/Cart.vue'), meta: { roles: ['USER', 'MERCHANT'] } },
   { path: '/checkout', name: 'checkout', component: () => import('../views/Checkout.vue'), meta: { roles: ['USER', 'MERCHANT'] } },
   { path: '/orders', name: 'orders', component: () => import('../views/Order.vue'), meta: { roles: ['USER'] } },
-  { path: '/seller', name: 'seller', component: () => import('../views/MyGoods.vue'), meta: { roles: ['MERCHANT'] } },
+  { path: '/seller', name: 'seller', component: () => import('../views/MyGoods.vue'), meta: { roles: ['USER', 'MERCHANT'] } },
   { path: '/me', name: 'user-center', component: () => import('../views/UserCenter.vue'), meta: { roles: ['USER', 'MERCHANT', 'ADMIN'] } },
   { path: '/admin', name: 'admin', component: () => import('../views/Admin.vue'), meta: { roles: ['ADMIN'] } },
   { path: '/:pathMatch(.*)*', redirect: '/' },
@@ -20,6 +20,7 @@ const routes = [
 
 const router = createRouter({ history: createWebHistory(), routes, scrollBehavior: () => ({ top: 0 }) })
 
+// 路由守卫控制页面入口；它不能代替后端鉴权。未登录访问管理后台时进入管理员登录页。
 router.beforeEach((to) => {
   const auth = useAuthStore(pinia)
   if (to.meta.guestOnly && auth.isLoggedIn) return auth.role === 'ADMIN' ? '/admin' : '/'

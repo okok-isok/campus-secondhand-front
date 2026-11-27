@@ -1,1 +1,0 @@
-import{C as e}from"./index-D4pZBTt0.js";const s=()=>e.get("/cart/items"),c=(t,a=1)=>e.post("/cart/items",{productId:t,quantity:a}),m=(t,a)=>e.patch(`/cart/items/${encodeURIComponent(t)}`,{quantity:a}),r=t=>e.delete(`/cart/items/${encodeURIComponent(t)}`);export{c as a,r as d,s as g,m as u};

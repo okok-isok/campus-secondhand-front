@@ -40,6 +40,7 @@ const rules = {
   captchaCode: [{ required: true, len: 4, message: '请输入 4 位图片验证码', trigger: 'blur' }],
 }
 
+// 先清空旧编号和输入，加载完成前禁止提交，避免图片与验证码编号不匹配。
 async function loadCaptcha() {
   if (captchaLoading.value) return
   captchaLoading.value = true
@@ -52,6 +53,7 @@ async function loadCaptcha() {
 }
 watch(isAdmin, () => { form.password = ''; loadCaptcha() }, { immediate: true })
 
+// 验证码是一次性的；登录失败后重新获取图片，再允许下一次尝试。
 async function submit() {
   if (loading.value || captchaLoading.value || !captcha.captchaId) return
   if (!await formRef.value.validate().catch(() => false)) return
